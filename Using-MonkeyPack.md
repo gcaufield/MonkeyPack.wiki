@@ -2,10 +2,10 @@
 ## Introduction
 Package managers are popular tools for sharing libraries and tools in many modern programming languages and environments. Examples include pip for Python, npm for the node.js and nuget for the .NET environment.
 
-Through the use of Barrels Connect IQ provides a mechanism to create libraries and import them into projects. However using barrels in a project using version control, required that the barrel binary was included in the repository, and there was no way to "release" a barrel for others to use.
+Through the use of Barrels, Connect IQ provides a mechanism to create libraries and import them into projects. However using barrels in a project using version control requires that the barrel binary is included in the repository, and there is no way to easily "release" a barrel for others to use.
 
 ## mbpkg
-The python mbpkg tool is a lightweight package manager for Connect IQ that uses GitHub releases to find and download the barrel files for the library dependencies in a project.
+The python [mbpkg](https://pypi.org/project/mbpkg/) tool is a lightweight package manager for Connect IQ that uses GitHub releases to find and download barrel files for the library dependencies in a project.
 
 The tool follows the principle of convention over configuration. If the project is configured appropriately downloading and preparing the dependencies is as simple as calling: `$ mbget update` on the command line in the project.
 
@@ -20,8 +20,8 @@ Once python is installed, use `pip` to install the latest version of mbpkg using
 ### GitHub Interaction
 mbget can access any open source repository on GitHub with no additional parameters required, but there are some conditions where a github API token must be provided to the tool. Github API tokens can be generated [here](https://github.com/settings/tokens/new).
 
-1. When a barrel dependency is not in a public repository, an API key with the `repo` OAuth scope
-2. The GitHub API rate limits unauthenticated requests to __60 requests/hour__, depending on the number of dependencies, and the number of other GitHub enabled tools that are being used, it is not uncommon to hit this limit. With a token the limit of requests jumps to __5000 requests/hour__
+1. When a barrel dependency is not in a public repository, an API key with the `repo` OAuth scope must be provided to the tool.
+2. The GitHub API rate limits unauthenticated requests to __60 requests/hour__, depending on the number of dependencies, and the number of other GitHub enabled tools that are being used, it is not uncommon to hit this limit. With a token the limit of jumps to __5000 requests/hour__
 
 The token can be passed into the tool using either the command line or through an environment variable.
 
@@ -49,11 +49,11 @@ If you would like your barrel repository to be compatible with mbget, there are 
 
 mbget uses GitHub releases to discover the versions of a barrel that are available.
 
-1. When creating tags in the barrel repository use [semantic versioning](https://semver.org/).
-1. Include the *.barrel file for the version as an asset on the build.
+1. When creating git tags in the barrel repository use [semantic versioning](https://semver.org/).
+1. Include the *.barrel file for the version as an asset on the release.
   - The name of the barrel is not important, but it must have the `.barrel` extension
 
-For an example of a barrel project that is configured for mbget take a look at the [gcaufield/MonkeyInject](https://github.com/gcaufield/MonkeyInject/releases) or [gcaufield/MonkeyTest]() repositories
+For an example of a barrel project that is configured for mbget take a look at the [gcaufield/MonkeyInject](https://github.com/gcaufield/MonkeyInject) or [gcaufield/MonkeyTest]((https://github.com/gcaufield/MonkeyTest) repositories
 
 ## Using mbget
 
@@ -63,11 +63,11 @@ By default the tool will put the downloaded barrels into a `.mbpkg/` folder, it 
 
 mbget will also rewrite the project's barrels.jungle file, to point at the barrels that it has downloaded.
 
-**Currently mbget will blow away the barrels.jungle file when it adds to it. Which means it cannot co-exist with barrels that it does not manage. There are ways to work around this by adding non-managed barrels into a different jungle file.**
+**Currently mbget will blow away the barrels.jungle file when it adds to it. Which means it cannot co-exist with barrels that it does not manage. There are ways to work around this by adding non-managed barrels into a different jungle file, or by changing the output directory that is passed to mbget**
 
 ## Advanced usage
 
-mbget follows a pattern of convention over configuration. If the project is setup in the conventional way, usage is straight forward, but the tool does allow for the default files, and directories to be over written using either the command line or a mbgetcfg.ini
+If the project is setup in the conventional way, usage is straight forward, but the tool does allow for the default files, and directories to be over written using either the command line or a mbgetcfg.ini
 
 ### Command line arguments
 
