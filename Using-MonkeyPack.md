@@ -68,3 +68,40 @@ mbget will also rewrite the project's barrels.jungle file, to point at the barre
 ## Advanced usage
 
 mbget follows a pattern of convention over configuration. If the project is setup in the conventional way, usage is straight forward, but the tool does allow for the default files, and directories to be over written using either the command line or a mbgetcfg.ini
+
+### Command line arguments
+
+```
+usage: mbget [-h] [-t TOKEN] [-m MANIFEST] [-p PACKAGE] [-j JUNGLE] [-o DIRECTORY] {update} ...
+
+Connect IQ Package Manager
+
+positional arguments:
+  {update}
+    update              Download and update dependencies
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -t TOKEN, --token TOKEN
+                        Github API token for requests
+  -m MANIFEST, --manifest MANIFEST
+                        Specify application manifest
+  -p PACKAGE, --package PACKAGE
+                        Specify the package map text file
+  -j JUNGLE, --jungle JUNGLE
+                        Barrel Jungle file
+  -o DIRECTORY, --directory DIRECTORY
+                        Specify directory to store barrels in
+```
+
+### mbgetcfg.ini
+
+All of the optional command line arguments (except for the __token__) can be passed into the tool by adding an mbgetcfg.ini file into the root of the ConnectIQ project. The config entries match with the long names of the arguments.
+
+```
+[mbget]
+package = packages.txt
+manifest = manifest.xml
+jungle = barrels.jungle
+directory = .mbpkg
+```
