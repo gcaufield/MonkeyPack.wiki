@@ -21,7 +21,7 @@ Once python is installed, use `pip` to install the latest version of mbpkg using
 mbget can access any open source repository on GitHub with no additional parameters required, but there are some conditions where a github API token must be provided to the tool. Github API tokens can be generated [here](https://github.com/settings/tokens/new).
 
 1. When a barrel dependency is not in a public repository, an API key with the `repo` OAuth scope must be provided to the tool.
-2. The GitHub API rate limits unauthenticated requests to __60 requests/hour__, depending on the number of dependencies, and the number of other GitHub enabled tools that are being used, it is not uncommon to hit this limit. With a token the limit of jumps to __5000 requests/hour__
+2. The GitHub API rate limits unauthenticated requests to __60 requests/hour__, depending on the number of dependencies, and the number of other GitHub enabled tools that are being used, it is not uncommon to hit this limit. With a token the limit jumps to __5000 requests/hour__
 
 The token can be passed into the tool using either the command line or through an environment variable.
 
